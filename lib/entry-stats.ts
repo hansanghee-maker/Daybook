@@ -43,6 +43,22 @@ export interface MonthlySummary {
   savedSentences: number;
 }
 
+export interface TaskExpressionPreviewRow {
+  taskText: string;
+  coreExpression?: { english: string; korean: string };
+}
+
+export function taskExpressionPreviews(entry: DailyEntry): TaskExpressionPreviewRow[] {
+  return entry.tasks.map((task) => {
+    const group = entry.taskGroups.find((g) => g.sourceTaskId === task.id);
+    const core = group?.items.find((item) => item.itemType === "CORE_EXPRESSION" && item.isSelected);
+    return {
+      taskText: task.text,
+      coreExpression: core ? { english: core.english, korean: core.korean } : undefined,
+    };
+  });
+}
+
 export function monthlySummary(entries: DailyEntry[], year: number, month: number): MonthlySummary {
   const prefix = `${year}-${(month + 1).toString().padStart(2, "0")}`;
   const inMonth = savedEntries(entries).filter((entry) => entry.entryDate.startsWith(prefix));

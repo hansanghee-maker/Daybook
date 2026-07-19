@@ -1,8 +1,4 @@
-export type ItemType =
-  | "CORE_EXPRESSION"
-  | "BASE_SENTENCE"
-  | "RELATED_SENTENCE"
-  | "REUSABLE_CHUNK";
+export type ItemType = "CORE_EXPRESSION" | "BASE_SENTENCE" | "RELATED_SENTENCE";
 
 export type ExpansionType =
   | "why"
@@ -36,5 +32,8 @@ export const ITEM_TYPE_LABEL: Record<ItemType, string> = {
   CORE_EXPRESSION: "핵심 표현",
   BASE_SENTENCE: "기본 문장",
   RELATED_SENTENCE: "연관 문장",
-  REUSABLE_CHUNK: "활용 청크",
 };
+
+export function isPrimaryItemType(itemType: ItemType): boolean {
+  return itemType === "CORE_EXPRESSION";
+}

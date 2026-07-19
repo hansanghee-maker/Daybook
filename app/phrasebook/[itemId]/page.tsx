@@ -5,6 +5,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { ScreenContainer } from "@/components/ScreenContainer";
 import { SelectableEnglishItem } from "@/components/SelectableEnglishItem";
+import { SectionLabel } from "@/components/SectionLabel";
 import { useAppStore } from "@/lib/store";
 import { formatFullDate } from "@/lib/date";
 import { copyText } from "@/lib/clipboard";
@@ -44,11 +45,11 @@ function PhrasebookDetailInner() {
         <ChevronLeft className="size-5" />
       </button>
       <ScreenContainer className="pb-10 pt-16">
-        <span className="w-fit rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-medium text-muted-foreground">
+        <span className="w-fit rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-500">
           {ITEM_TYPE_LABEL[item.itemType]}
         </span>
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold leading-snug text-foreground">{item.english}</h1>
+        <div className="flex flex-col gap-1.5">
+          <h1 className="text-[26px] font-bold leading-snug tracking-tight text-foreground">{item.english}</h1>
           <p className="text-[15px] text-muted-foreground">{item.korean}</p>
         </div>
 
@@ -58,27 +59,29 @@ function PhrasebookDetailInner() {
             await copyText(item.english);
             incrementCopyCount(entry.id, item.id);
           }}
-          className="h-11 w-full rounded-2xl border border-border text-sm font-semibold text-foreground hover:bg-zinc-50"
+          className="h-12 w-full rounded-2xl bg-zinc-900 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-colors hover:bg-zinc-800"
         >
           문장 복사하기
         </button>
 
-        <div className="flex flex-col gap-3 rounded-3xl border border-border bg-zinc-50/60 p-4">
+        <div className="surface-card flex flex-col gap-3 p-4">
           <DetailRow label="연결된 경험" value={group.sourceTaskText} />
           <DetailRow label="저장 날짜" value={item.savedAt ? formatFullDate(item.savedAt) : "-"} />
         </div>
 
         {relatedItems.length > 0 ? (
           <div className="flex flex-col gap-2">
-            <p className="text-sm font-semibold text-foreground">함께 저장한 표현</p>
-            <div className="flex flex-col gap-2">
+            <SectionLabel>함께 저장한 표현</SectionLabel>
+            <div className="surface-card flex flex-col divide-y divide-zinc-100 px-5 py-2">
               {relatedItems.map((related) => (
-                <SelectableEnglishItem
-                  key={related.id}
-                  item={related}
-                  showCheckbox={false}
-                  onCopy={() => incrementCopyCount(entry.id, related.id)}
-                />
+                <div key={related.id} className="py-3.5">
+                  <SelectableEnglishItem
+                    item={related}
+                    showCheckbox={false}
+                    emphasis="secondary"
+                    onCopy={() => incrementCopyCount(entry.id, related.id)}
+                  />
+                </div>
               ))}
             </div>
           </div>

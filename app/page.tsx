@@ -21,7 +21,7 @@ export default function LandingPage() {
     <div className="flex flex-1 flex-col justify-between px-6 pb-8 pt-14">
       <div className="flex flex-col gap-10">
         <div className="flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded-xl bg-black text-white">
+          <span className="flex size-8 items-center justify-center rounded-xl bg-zinc-900 text-white">
             <Sparkles className="size-4" />
           </span>
           <span className="text-[15px] font-semibold tracking-tight text-foreground">
@@ -42,27 +42,27 @@ export default function LandingPage() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-3 rounded-3xl border border-border bg-zinc-50/60 p-5">
+        <div className="surface-card flex flex-col gap-3 p-5">
           <div className="flex flex-col gap-2">
             {EXAMPLE_INPUT.map((text, index) => (
               <div key={text} className="flex items-center gap-2 text-sm text-foreground">
-                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-semibold text-muted-foreground">
+                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-[11px] font-semibold text-zinc-500">
                   {index + 1}
                 </span>
                 {text}
               </div>
             ))}
           </div>
-          <div className="my-1 flex items-center gap-2 text-muted-foreground">
-            <div className="h-px flex-1 bg-border" />
+          <div className="my-1 flex items-center gap-2 text-zinc-400">
+            <div className="h-px flex-1 bg-zinc-200" />
             <ArrowRight className="size-3.5" />
-            <div className="h-px flex-1 bg-border" />
+            <div className="h-px flex-1 bg-zinc-200" />
           </div>
           <div className="flex flex-col gap-2">
             {EXAMPLE_OUTPUT.map((text) => (
               <div
                 key={text}
-                className="rounded-xl bg-white px-3 py-2 text-sm font-medium text-foreground shadow-sm"
+                className="rounded-xl bg-accent-blue/8 px-3 py-2 text-sm font-bold text-foreground"
               >
                 {text}
               </div>
@@ -73,7 +73,7 @@ export default function LandingPage() {
 
       <Button
         onClick={handleStart}
-        className="h-14 w-full rounded-2xl bg-black text-base font-semibold text-white hover:bg-zinc-800"
+        className="h-14 w-full rounded-2xl bg-zinc-900 text-base font-semibold text-white shadow-[0_4px_12px_rgba(0,0,0,0.12)] hover:bg-zinc-800"
       >
         오늘의 영어 만들기
       </Button>

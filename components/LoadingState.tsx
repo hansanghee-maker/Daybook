@@ -11,7 +11,7 @@ interface LoadingStateProps {
 export function LoadingState({ title, steps, activeIndex }: LoadingStateProps) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-8 px-6 text-center">
-      <Loader2 className="size-8 animate-spin text-muted-foreground" />
+      <Loader2 className="size-8 animate-spin text-zinc-400" />
       <p className="text-lg font-semibold leading-relaxed text-foreground whitespace-pre-line">
         {title}
       </p>
@@ -23,17 +23,17 @@ export function LoadingState({ title, steps, activeIndex }: LoadingStateProps) {
             <li
               key={step}
               className={cn(
-                "flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm transition-colors",
-                done && "border-transparent bg-zinc-50 text-muted-foreground",
-                active && "border-black/10 bg-white text-foreground shadow-sm",
-                !done && !active && "border-transparent text-muted-foreground/50"
+                "flex items-center gap-3 rounded-2xl px-4 py-3 text-sm transition-colors",
+                done && "bg-white/60 text-muted-foreground",
+                active && "surface-card font-medium text-foreground",
+                !done && !active && "text-muted-foreground/50"
               )}
             >
               <span
                 className={cn(
                   "flex size-5 shrink-0 items-center justify-center rounded-full border text-[10px]",
-                  done && "border-transparent bg-black text-white",
-                  active && "border-black text-black",
+                  done && "border-transparent bg-zinc-900 text-white",
+                  active && "border-zinc-900 text-zinc-900",
                   !done && !active && "border-border"
                 )}
               >

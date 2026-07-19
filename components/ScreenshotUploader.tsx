@@ -43,7 +43,7 @@ export function ScreenshotUploader({ previewUrl, onSelect, onClear, error }: Scr
   if (previewUrl) {
     return (
       <div className="flex flex-col gap-3">
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-zinc-50">
+        <div className="surface-card relative overflow-hidden">
           <Image
             src={previewUrl}
             alt="업로드한 스크린샷"
@@ -57,7 +57,7 @@ export function ScreenshotUploader({ previewUrl, onSelect, onClear, error }: Scr
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-border py-2.5 text-sm font-medium text-foreground hover:bg-zinc-50"
+            className="surface-card flex flex-1 items-center justify-center gap-1.5 rounded-2xl py-2.5 text-sm font-medium text-foreground hover:bg-zinc-50"
           >
             <RotateCcw className="size-4" />
             다시 선택
@@ -65,7 +65,7 @@ export function ScreenshotUploader({ previewUrl, onSelect, onClear, error }: Scr
           <button
             type="button"
             onClick={onClear}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-border py-2.5 text-sm font-medium text-muted-foreground hover:bg-zinc-50"
+            className="surface-card flex flex-1 items-center justify-center gap-1.5 rounded-2xl py-2.5 text-sm font-medium text-muted-foreground hover:bg-zinc-50"
           >
             <Trash2 className="size-4" />
             삭제
@@ -96,11 +96,11 @@ export function ScreenshotUploader({ previewUrl, onSelect, onClear, error }: Scr
         onClick={() => inputRef.current?.click()}
         className={cn(
           "flex cursor-pointer flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed px-6 py-14 text-center transition-colors",
-          isDragging ? "border-black/40 bg-zinc-50" : "border-border bg-zinc-50/40"
+          isDragging ? "border-zinc-500 bg-zinc-100" : "border-zinc-300 bg-white"
         )}
       >
-        <div className="flex size-12 items-center justify-center rounded-full bg-white shadow-sm">
-          <ImagePlus className="size-5 text-muted-foreground" />
+        <div className="flex size-12 items-center justify-center rounded-full bg-zinc-100">
+          <ImagePlus className="size-5 text-zinc-400" />
         </div>
         <div className="flex flex-col gap-1">
           <p className="text-sm font-medium text-foreground">

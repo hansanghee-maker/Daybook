@@ -82,7 +82,7 @@ export function TaskListInput({ rows, onChange, placeholder }: TaskListInputProp
         <button
           type="button"
           onClick={() => addRow()}
-          className="flex items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-black/20 hover:text-foreground"
+          className="flex items-center justify-center gap-1.5 rounded-2xl border border-dashed border-zinc-300 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-zinc-500 hover:text-foreground"
         >
           <Plus className="size-4" />
           할 일 추가

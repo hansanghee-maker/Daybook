@@ -55,6 +55,7 @@ export default function OnboardingPage() {
 
       {step === 1 ? (
         <ScreenContainer className="pb-32">
+          <StepDots current={1} />
           <ScreenHeader title="영어를 어디에 가장 많이 쓰고 싶나요?" description="최대 2개까지 선택할 수 있어요." />
           <div className="flex flex-col gap-2.5">
             {GOAL_OPTIONS.map((goal) => {
@@ -67,10 +68,10 @@ export default function OnboardingPage() {
                   onClick={() => toggleGoal(goal)}
                   disabled={disabled}
                   className={cn(
-                    "flex items-center justify-between rounded-2xl border px-4 py-4 text-left text-[15px] font-medium transition-colors",
+                    "surface-card flex items-center justify-between rounded-2xl px-4 py-4 text-left text-[15px] font-medium ring-1 ring-transparent transition-all",
                     selected
-                      ? "border-black bg-black text-white"
-                      : "border-border bg-white text-foreground",
+                      ? "bg-accent-blue/8 text-foreground ring-accent-blue"
+                      : "text-foreground",
                     disabled && "opacity-40"
                   )}
                 >
@@ -83,6 +84,7 @@ export default function OnboardingPage() {
         </ScreenContainer>
       ) : (
         <ScreenContainer className="pb-32">
+          <StepDots current={2} />
           <ScreenHeader title="어떤 난이도의 영어가 편한가요?" />
           <div className="flex flex-col gap-2.5">
             {LEVEL_OPTIONS.map((option) => {
@@ -94,15 +96,15 @@ export default function OnboardingPage() {
                   type="button"
                   onClick={() => setLevel(option)}
                   className={cn(
-                    "flex flex-col gap-2 rounded-2xl border px-4 py-4 text-left transition-colors",
-                    selected ? "border-black bg-white ring-2 ring-black" : "border-border bg-white"
+                    "surface-card flex flex-col gap-2 rounded-2xl px-4 py-4 text-left ring-1 ring-transparent transition-all",
+                    selected ? "bg-accent-blue/8 ring-accent-blue" : ""
                   )}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[15px] font-semibold text-foreground">
                       {ENGLISH_LEVEL_LABEL[option]}
                     </span>
-                    {selected ? <Check className="size-4 text-foreground" /> : null}
+                    {selected ? <Check className="size-4 text-accent-blue" /> : null}
                   </div>
                   <p className="text-sm text-muted-foreground">{info.description}</p>
                   <p className="rounded-lg bg-zinc-50 px-2.5 py-1.5 text-sm text-foreground">
@@ -121,5 +123,21 @@ export default function OnboardingPage() {
         <BottomCTA label="시작하기" disabled={!level} onClick={handleFinish} />
       )}
     </>
+  );
+}
+
+function StepDots({ current }: { current: 1 | 2 }) {
+  return (
+    <div className="flex items-center gap-1.5">
+      {[1, 2].map((step) => (
+        <span
+          key={step}
+          className={cn(
+            "h-1.5 rounded-full transition-all",
+            step === current ? "w-6 bg-zinc-900" : "w-1.5 bg-zinc-300"
+          )}
+        />
+      ))}
+    </div>
   );
 }

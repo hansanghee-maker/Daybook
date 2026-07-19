@@ -28,7 +28,7 @@ export function CalendarMonth({
   const cells = getMonthGrid(year, month);
 
   return (
-    <div className="flex flex-col gap-4 rounded-3xl border border-border bg-white p-4">
+    <div className="surface-card flex flex-col gap-4 p-4">
       <div className="flex items-center justify-between px-1">
         <button
           type="button"
@@ -71,8 +71,8 @@ export function CalendarMonth({
               <span
                 className={cn(
                   "flex size-8 items-center justify-center rounded-full text-sm transition-colors",
-                  isSelected && "bg-black font-semibold text-white",
-                  !isSelected && isToday && "border border-black/40 font-semibold text-foreground",
+                  isSelected && "bg-zinc-900 font-semibold text-white",
+                  !isSelected && isToday && "bg-zinc-100 font-semibold text-foreground",
                   !isSelected && !isToday && "text-foreground"
                 )}
               >
@@ -81,7 +81,7 @@ export function CalendarMonth({
               <span
                 className={cn(
                   "size-1 rounded-full",
-                  isMarked ? "bg-zinc-400" : "bg-transparent"
+                  isMarked ? "bg-accent-blue" : "bg-transparent"
                 )}
               />
             </button>

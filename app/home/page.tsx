@@ -3,18 +3,16 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronRight, Sparkles } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import { ScreenContainer } from "@/components/ScreenContainer";
 import { BottomNavigation } from "@/components/BottomNavigation";
 import { DailyEntryCard } from "@/components/DailyEntryCard";
-import { EmptyState } from "@/components/EmptyState";
 import { useAppStore } from "@/lib/store";
 import { todayISO } from "@/lib/date";
-import { allSavedItems, monthlySummary } from "@/lib/entry-stats";
 
 export default function HomePage() {
   const router = useRouter();
-  const { user, entries, getSavedEntryByDate, ready } = useAppStore();
+  const { user, getSavedEntryByDate, ready } = useAppStore();
 
   useEffect(() => {
     if (ready && !user.onboardingCompleted) {
@@ -26,18 +24,13 @@ export default function HomePage() {
 
   const today = todayISO();
   const todayEntry = getSavedEntryByDate(today);
-  const now = new Date();
-  const summary = monthlySummary(entries, now.getFullYear(), now.getMonth());
-  const recentItems = allSavedItems(entries)
-    .sort((a, b) => (b.item.savedAt ?? "").localeCompare(a.item.savedAt ?? ""))
-    .slice(0, 3);
 
   return (
     <>
       <ScreenContainer withBottomNav>
-        <div className="flex flex-col gap-1 pt-2">
-          <span className="text-sm font-medium text-muted-foreground">TodayPhrase</span>
-          <h1 className="text-2xl font-bold leading-snug tracking-tight text-foreground whitespace-pre-line">
+        <div className="flex flex-col gap-1.5 pt-2">
+          <span className="text-[13px] font-semibold text-accent-blue">TodayPhrase</span>
+          <h1 className="text-[22px] font-bold leading-snug tracking-tight text-foreground whitespace-pre-line">
             {todayEntry ? "오늘도 잘 남겼어요." : "오늘도 내 하루를\n영어로 남겨볼까요?"}
           </h1>
         </div>
@@ -45,75 +38,41 @@ export default function HomePage() {
         {todayEntry ? (
           <DailyEntryCard entry={todayEntry} />
         ) : (
-          <EmptyState
-            title="오늘의 영어가 아직 없어요."
-            action={
-              <Link
-                href="/entry/new"
-                className="mt-1 flex h-11 w-full items-center justify-center rounded-2xl bg-black px-6 text-sm font-semibold text-white"
-              >
-                오늘 기록 만들기
-              </Link>
-            }
-          />
+          <div className="surface-card flex flex-col gap-4 p-5">
+            <p className="text-[15px] font-medium leading-relaxed text-foreground">
+              오늘 한 일을 한 줄씩 적으면
+              <br />
+              AI가 관련된 영어 표현을 만들어줘요.
+            </p>
+            <div className="flex items-center gap-2 rounded-2xl bg-zinc-50 p-3">
+              <p className="min-w-0 flex-1 truncate text-sm text-muted-foreground">교수님 피드백 반영</p>
+              <ArrowRight className="size-3.5 shrink-0 text-zinc-400" />
+              <p className="min-w-0 flex-1 truncate text-right text-sm font-bold text-foreground">
+                incorporate feedback
+              </p>
+            </div>
+            <Link
+              href="/entry/new"
+              className="flex h-12 w-full items-center justify-center rounded-2xl bg-zinc-900 text-[15px] font-semibold text-white transition-colors hover:bg-zinc-800"
+            >
+              오늘 기록 만들기
+            </Link>
+          </div>
         )}
 
-        <div className="flex flex-col gap-3 rounded-3xl border border-border bg-white p-5">
-          <p className="text-sm font-semibold text-foreground">이번 달 요약</p>
-          <div className="flex justify-around">
-            <SummaryStat label="기록한 날" value={summary.recordedDays} />
-            <SummaryStat label="저장한 핵심 표현" value={summary.savedCoreExpressions} />
-            <SummaryStat label="저장한 문장" value={summary.savedSentences} />
-          </div>
-        </div>
-
-        {recentItems.length > 0 ? (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm font-semibold text-foreground">최근 표현</p>
-            <div className="flex flex-col gap-2">
-              {recentItems.map(({ item, entryId }) => (
-                <Link
-                  key={item.id}
-                  href={`/phrasebook/${item.id}?entry=${entryId}`}
-                  className="flex items-center justify-between rounded-2xl border border-border bg-white px-4 py-3"
-                >
-                  <div className="min-w-0">
-                    <p className="truncate text-[15px] font-medium text-foreground">{item.english}</p>
-                    <p className="truncate text-sm text-muted-foreground">{item.korean}</p>
-                  </div>
-                  <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        ) : null}
-
-        <Link
-          href="/diary-preview"
-          className="flex items-center gap-4 rounded-3xl border border-border bg-zinc-50/70 p-5"
-        >
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm">
-            <Sparkles className="size-5 text-foreground" />
-          </span>
-          <div className="flex-1">
-            <p className="text-[15px] font-semibold text-foreground">
-              작은 기록이 쌓이면
-              <br />한 달의 영어 다이어리가 됩니다.
-            </p>
-          </div>
-          <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
-        </Link>
       </ScreenContainer>
+
+      {todayEntry ? (
+        <Link
+          href="/entry/new"
+          className="absolute bottom-24 right-5 z-20 flex h-13 items-center gap-1.5 rounded-full bg-zinc-900 pl-4 pr-5 text-[15px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.22)] transition-colors hover:bg-zinc-800"
+        >
+          <Plus className="size-5" strokeWidth={2.4} />
+          할일 추가
+        </Link>
+      ) : null}
+
       <BottomNavigation />
     </>
-  );
-}
-
-function SummaryStat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="flex flex-col items-center gap-1">
-      <span className="text-lg font-bold text-foreground">{value}</span>
-      <span className="text-xs text-muted-foreground">{label}</span>
-    </div>
   );
 }

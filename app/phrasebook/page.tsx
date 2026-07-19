@@ -10,14 +10,13 @@ import { useAppStore } from "@/lib/store";
 import { allSavedItems } from "@/lib/entry-stats";
 import { cn } from "@/lib/utils";
 
-type TypeFilter = "ALL" | "CORE_EXPRESSION" | "SENTENCE" | "REUSABLE_CHUNK";
+type TypeFilter = "ALL" | "CORE_EXPRESSION" | "SENTENCE";
 type SortOrder = "newest" | "oldest";
 
 const TYPE_FILTERS: { key: TypeFilter; label: string }[] = [
   { key: "ALL", label: "전체" },
   { key: "CORE_EXPRESSION", label: "핵심 표현" },
   { key: "SENTENCE", label: "문장" },
-  { key: "REUSABLE_CHUNK", label: "활용 표현" },
 ];
 
 export default function PhrasebookPage() {
@@ -58,7 +57,7 @@ export default function PhrasebookPage() {
           <h1 className="text-2xl font-bold tracking-tight text-foreground">표현집</h1>
         </div>
 
-        <div className="flex items-center gap-2 rounded-2xl border border-border bg-zinc-50/60 px-4 py-3">
+        <div className="surface-card flex items-center gap-2 rounded-2xl px-4 py-3">
           <Search className="size-4 shrink-0 text-muted-foreground" />
           <input
             value={query}
@@ -78,8 +77,8 @@ export default function PhrasebookPage() {
                 className={cn(
                   "shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                   typeFilter === filter.key
-                    ? "border-black bg-black text-white"
-                    : "border-border bg-white text-muted-foreground"
+                    ? "border-transparent bg-zinc-900 text-white"
+                    : "border-transparent bg-white text-muted-foreground shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
                 )}
               >
                 {filter.label}
@@ -89,7 +88,7 @@ export default function PhrasebookPage() {
           <select
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value as SortOrder)}
-            className="shrink-0 rounded-full border border-border bg-white px-2.5 py-1.5 text-xs font-medium text-foreground outline-none"
+            className="shrink-0 rounded-full border-none bg-white px-2.5 py-1.5 text-xs font-medium text-foreground shadow-[0_1px_2px_rgba(16,24,40,0.05)] outline-none"
           >
             <option value="newest">최근 저장순</option>
             <option value="oldest">오래된 순</option>

@@ -20,7 +20,7 @@ export function ErrorState({ title, primaryAction, secondaryAction }: ErrorState
       <div className="flex w-full flex-col gap-2">
         <Button
           onClick={primaryAction.onClick}
-          className="h-12 w-full rounded-2xl bg-black text-white hover:bg-zinc-800"
+          className="h-12 w-full rounded-2xl bg-zinc-900 text-white hover:bg-zinc-800"
         >
           {primaryAction.label}
         </Button>

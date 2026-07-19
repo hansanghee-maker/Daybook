@@ -15,7 +15,7 @@ export function BottomNavigation() {
   const pathname = usePathname();
 
   return (
-    <nav className="absolute inset-x-0 bottom-0 z-20 border-t border-border bg-white/95 backdrop-blur">
+    <nav className="absolute inset-x-0 bottom-0 z-20 bg-white/95 shadow-[0_-1px_0_rgba(16,24,40,0.06),0_-8px_24px_rgba(16,24,40,0.04)] backdrop-blur">
       <div className="mx-auto flex max-w-[480px] items-stretch justify-around px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2">
         {TABS.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
@@ -24,8 +24,8 @@ export function BottomNavigation() {
               key={href}
               href={href}
               className={cn(
-                "flex flex-1 flex-col items-center gap-1 rounded-2xl py-2 text-xs font-medium transition-colors",
-                active ? "text-foreground" : "text-muted-foreground"
+                "flex flex-1 flex-col items-center gap-1 rounded-2xl py-2 text-[11px] font-semibold transition-colors",
+                active ? "text-foreground" : "text-zinc-400"
               )}
             >
               <Icon className="size-5" strokeWidth={active ? 2.4 : 2} />

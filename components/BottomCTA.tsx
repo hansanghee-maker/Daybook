@@ -24,7 +24,7 @@ export function BottomCTA({
   return (
     <div
       className={cn(
-        "absolute inset-x-0 bottom-0 z-20 border-t border-border bg-white/95 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur",
+        "absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-background via-background/95 to-transparent px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-6",
         className
       )}
     >
@@ -40,7 +40,7 @@ export function BottomCTA({
       <Button
         onClick={onClick}
         disabled={disabled}
-        className="h-13 w-full rounded-2xl bg-black text-base font-semibold text-white hover:bg-zinc-800 disabled:bg-zinc-200 disabled:text-zinc-400"
+        className="h-13 w-full rounded-2xl bg-zinc-900 text-base font-semibold text-white shadow-[0_4px_12px_rgba(0,0,0,0.12)] hover:bg-zinc-800 disabled:bg-zinc-200 disabled:text-zinc-400 disabled:shadow-none"
         size="lg"
       >
         {label}

@@ -141,7 +141,7 @@ function EntryNewInner() {
             <button
               type="button"
               onClick={() => goToChoose(existingEntry?.id ?? null)}
-              className="h-12 w-full rounded-2xl bg-black text-[15px] font-semibold text-white"
+              className="h-12 w-full rounded-2xl bg-zinc-900 text-[15px] font-semibold text-white transition-colors hover:bg-zinc-800"
             >
               기존 기록에 추가
             </button>
@@ -166,7 +166,7 @@ function EntryNewInner() {
           <button
             type="button"
             onClick={() => setStep("text")}
-            className="flex items-center gap-4 rounded-3xl border border-border bg-white p-5 text-left transition-colors hover:border-black/20"
+            className="surface-card flex items-center gap-4 p-5 text-left transition-shadow hover:shadow-[0_2px_8px_rgba(16,24,40,0.08)]"
           >
             <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-zinc-100">
               <ListChecks className="size-5 text-foreground" />
@@ -179,7 +179,7 @@ function EntryNewInner() {
           <button
             type="button"
             onClick={() => setStep("screenshot-upload")}
-            className="flex items-center gap-4 rounded-3xl border border-border bg-white p-5 text-left transition-colors hover:border-black/20"
+            className="surface-card flex items-center gap-4 p-5 text-left transition-shadow hover:shadow-[0_2px_8px_rgba(16,24,40,0.08)]"
           >
             <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-zinc-100">
               <ImagePlus className="size-5 text-foreground" />

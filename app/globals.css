@@ -1,3 +1,4 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -7,7 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --color-accent-blue: var(--accent-blue);
+  --font-sans: "Pretendard Variable", Pretendard, ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -49,13 +51,14 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.977 0.003 247.86);
+  --accent-blue: oklch(0.546 0.245 262.88);
+  --foreground: oklch(0.21 0.02 262);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.21 0.02 262);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.21 0.02 262);
+  --primary: oklch(0.21 0.02 262);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -64,9 +67,9 @@
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: oklch(0.928 0.006 264.53);
+  --input: oklch(0.928 0.006 264.53);
+  --ring: oklch(0.623 0.188 259.81);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -122,7 +125,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-zinc-100 text-foreground;
+    @apply bg-zinc-200 text-foreground;
   }
   html {
     @apply font-sans;
@@ -131,10 +134,14 @@
 
 @layer utilities {
   .app-shell {
-    @apply relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-white sm:my-0 sm:shadow-[0_0_40px_rgba(0,0,0,0.06)];
+    @apply relative mx-auto flex h-dvh w-full max-w-[480px] flex-col overflow-hidden bg-background sm:my-0 sm:shadow-[0_0_40px_rgba(0,0,0,0.06)];
   }
   .app-scroll {
     @apply flex-1 overflow-y-auto pb-28;
+  }
+  /* 흰 카드 표면: 연회색 배경 위 섹션 구분용 */
+  .surface-card {
+    @apply rounded-3xl bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_1px_3px_rgba(16,24,40,0.03)];
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;

@@ -5,9 +5,10 @@ import Link from "next/link";
 import { ScreenContainer } from "@/components/ScreenContainer";
 import { BottomNavigation } from "@/components/BottomNavigation";
 import { CalendarMonth } from "@/components/CalendarMonth";
+import { TaskExpressionPreviewList } from "@/components/TaskExpressionPreview";
 import { useAppStore } from "@/lib/store";
-import { todayISO, formatDisplayDate } from "@/lib/date";
-import { countSavedByTypes, savedItemsOf } from "@/lib/entry-stats";
+import { todayISO, formatFullDate } from "@/lib/date";
+import { taskExpressionPreviews } from "@/lib/entry-stats";
 
 export default function CalendarPage() {
   const { entries, getSavedEntryByDate, ready } = useAppStore();
@@ -62,40 +63,22 @@ export default function CalendarPage() {
         />
 
         {selectedEntry ? (
-          <div className="flex flex-col gap-4 rounded-3xl border border-border bg-white p-5">
-            <p className="text-sm font-semibold text-foreground">{formatDisplayDate(selectedDate)}</p>
-            <div className="flex flex-col gap-2">
-              <p className="text-xs font-medium text-muted-foreground">오늘 한 일</p>
-              <ol className="flex flex-col gap-1.5">
-                {selectedEntry.tasks.map((task, index) => (
-                  <li key={task.id} className="flex gap-2 text-sm text-foreground">
-                    <span className="text-muted-foreground">{index + 1}.</span>
-                    {task.text}
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="flex gap-6 border-t border-border pt-3">
-              <Stat label="핵심 표현" value={countSavedByTypes(selectedEntry, ["CORE_EXPRESSION"])} />
-              <Stat
-                label="문장"
-                value={countSavedByTypes(selectedEntry, ["BASE_SENTENCE", "RELATED_SENTENCE"])}
-              />
-              <Stat label="전체" value={savedItemsOf(selectedEntry).length} />
-            </div>
+          <div className="surface-card flex flex-col gap-5 p-5">
+            <p className="text-sm font-semibold text-foreground">{formatFullDate(selectedDate)}</p>
+            <TaskExpressionPreviewList rows={taskExpressionPreviews(selectedEntry)} />
             <Link
               href={`/entry/${selectedEntry.id}`}
-              className="flex h-11 w-full items-center justify-center rounded-2xl bg-black text-sm font-semibold text-white"
+              className="flex h-11 w-full items-center justify-center rounded-2xl bg-zinc-900 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
             >
               기록 열기
             </Link>
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-border bg-zinc-50/60 px-6 py-8 text-center">
+          <div className="surface-card flex flex-col items-center gap-3 px-6 py-8 text-center">
             <p className="text-sm text-muted-foreground">이날은 저장된 기록이 없어요.</p>
             <Link
               href={`/entry/new?date=${selectedDate}`}
-              className="flex h-11 w-full items-center justify-center rounded-2xl border border-border bg-white text-sm font-semibold text-foreground"
+              className="flex h-11 w-full items-center justify-center rounded-2xl bg-zinc-100 text-sm font-semibold text-foreground transition-colors hover:bg-zinc-200"
             >
               이 날짜에 기록 추가하기
             </Link>
@@ -104,14 +87,5 @@ export default function CalendarPage() {
       </ScreenContainer>
       <BottomNavigation />
     </>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="flex flex-col gap-0.5">
-      <span className="text-base font-bold text-foreground">{value}</span>
-      <span className="text-xs text-muted-foreground">{label}</span>
-    </div>
   );
 }

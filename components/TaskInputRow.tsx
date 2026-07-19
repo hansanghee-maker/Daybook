@@ -42,8 +42,8 @@ export const TaskInputRow = forwardRef<HTMLInputElement, TaskInputRowProps>(func
   }
 
   return (
-    <div className="flex items-center gap-2 rounded-2xl border border-border bg-zinc-50/60 px-3 py-2.5 focus-within:border-black/20 focus-within:bg-white">
-      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-semibold text-muted-foreground">
+    <div className="surface-card flex items-center gap-2 rounded-2xl px-3 py-2.5 ring-1 ring-transparent transition-shadow focus-within:ring-zinc-900/25">
+      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-xs font-semibold text-zinc-500">
         {index + 1}
       </span>
       <input
