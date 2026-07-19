@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { ScreenContainer } from "@/components/ScreenContainer";
 import { BottomNavigation } from "@/components/BottomNavigation";
 import { PhrasebookCard } from "@/components/PhrasebookCard";
 import { EmptyState } from "@/components/EmptyState";
 import { useAppStore } from "@/lib/store";
+import { track } from "@/lib/analytics";
 import { allSavedItems } from "@/lib/entry-stats";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +25,10 @@ export default function PhrasebookPage() {
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("ALL");
   const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
+
+  useEffect(() => {
+    track("expression_list_open");
+  }, []);
 
   const items = useMemo(() => allSavedItems(entries), [entries]);
 

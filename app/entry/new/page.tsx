@@ -14,6 +14,7 @@ import {
   isWithinSizeLimit,
 } from "@/components/ScreenshotUploader";
 import { useAppStore } from "@/lib/store";
+import { track } from "@/lib/analytics";
 import { makeId } from "@/lib/id";
 import { todayISO } from "@/lib/date";
 import { savedEntries } from "@/lib/entry-stats";
@@ -124,6 +125,7 @@ function EntryNewInner() {
       createdAt: new Date().toISOString(),
     };
     addEntry(entry);
+    track("todo_completed", { todo_count: tasks.length });
     const query = mergeIntoId ? `?mergeInto=${mergeIntoId}` : "";
     router.push(`/result/${entry.id}${query}`);
   }

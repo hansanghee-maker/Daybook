@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ScreenContainer } from "@/components/ScreenContainer";
 import { BottomNavigation } from "@/components/BottomNavigation";
 import { CalendarMonth } from "@/components/CalendarMonth";
 import { TaskExpressionPreviewList } from "@/components/TaskExpressionPreview";
 import { useAppStore } from "@/lib/store";
+import { track } from "@/lib/analytics";
 import { todayISO, formatFullDate } from "@/lib/date";
 import { taskExpressionPreviews } from "@/lib/entry-stats";
 
@@ -17,6 +18,13 @@ export default function CalendarPage() {
   const [year, setYear] = useState(now.getFullYear());
   const [month, setMonth] = useState(now.getMonth());
   const [selectedDate, setSelectedDate] = useState<string>(today);
+
+  useEffect(() => {
+    track("calendar_open", {
+      month: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const markedDates = useMemo(
     () => new Set(entries.filter((e) => e.status === "saved").map((e) => e.entryDate)),

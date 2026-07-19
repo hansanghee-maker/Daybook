@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Copy, Trash2 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
+import { track } from "@/lib/analytics";
 import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/utils";
 import { EXPANSION_TYPE_LABEL, type GeneratedItem } from "@/types/generated-item";
@@ -30,6 +31,9 @@ export function SelectableEnglishItem({
   async function handleCopy() {
     const ok = await copyText(item.english);
     if (!ok) return;
+    track("expression_copied", {
+      type: item.itemType === "CORE_EXPRESSION" ? "word" : "sentence",
+    });
     setJustCopied(true);
     onCopy?.();
     setTimeout(() => setJustCopied(false), 1500);

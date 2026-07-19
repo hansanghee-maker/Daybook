@@ -1,12 +1,13 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { ScreenContainer } from "@/components/ScreenContainer";
 import { SelectableEnglishItem } from "@/components/SelectableEnglishItem";
 import { SectionLabel } from "@/components/SectionLabel";
 import { useAppStore } from "@/lib/store";
+import { track } from "@/lib/analytics";
 import { formatFullDate } from "@/lib/date";
 import { copyText } from "@/lib/clipboard";
 import { ITEM_TYPE_LABEL } from "@/types/generated-item";
@@ -16,6 +17,10 @@ function PhrasebookDetailInner() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { getEntry, incrementCopyCount, ready } = useAppStore();
+
+  useEffect(() => {
+    track("expression_detail_open");
+  }, []);
 
   if (!ready) return null;
 
@@ -57,6 +62,9 @@ function PhrasebookDetailInner() {
           type="button"
           onClick={async () => {
             await copyText(item.english);
+            track("expression_copied", {
+              type: item.itemType === "CORE_EXPRESSION" ? "word" : "sentence",
+            });
             incrementCopyCount(entry.id, item.id);
           }}
           className="h-12 w-full rounded-2xl bg-zinc-900 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-colors hover:bg-zinc-800"

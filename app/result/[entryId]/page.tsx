@@ -11,6 +11,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { TaskExpressionCard } from "@/components/TaskExpressionCard";
 import { StatNumber } from "@/components/StatNumber";
 import { useAppStore } from "@/lib/store";
+import { track } from "@/lib/analytics";
 import { countSavedByTypes, savedItemsOf } from "@/lib/entry-stats";
 import { fetchTaskGroups } from "@/lib/generate-expressions-client";
 import type { TaskGroup } from "@/types/task-group";
@@ -51,6 +52,10 @@ function ResultInner() {
       .then((taskGroups) => {
         if (cancelled) return;
         updateEntry(entryId, (e) => ({ ...e, taskGroups }));
+        track("expression_generated", {
+          difficulty: user.englishLevel,
+          todo_count: entry.tasks.length,
+        });
       })
       .catch(() => {
         if (!cancelled) setRuntimePhase("error");
@@ -181,6 +186,10 @@ function ResultInner() {
       setSaveError("저장할 표현이나 문장을 하나 이상 선택해주세요.");
       return;
     }
+    track("expression_saved", {
+      difficulty: user.englishLevel,
+      expression_count: totalSelected,
+    });
     const now = new Date().toISOString();
     setSavedSummary({
       core: countSavedByTypes(entry, ["CORE_EXPRESSION"]),
